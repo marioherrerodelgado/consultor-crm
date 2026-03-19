@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Herrero — Consultor Zoho & Transformación Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --ink2: #1a1a1a;
+  --paper: #f5f2ed;
+  --paper2: #edeae4;
+  --paper3: #e4e0d8;
+  --accent: #d4410a;
+  --accent2: #1a3a5c;
+  --muted: #7a7570;
+  --white: #ffffff;
+  --border: rgba(13,13,13,0.1);
+  --card-bg: #ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:8px;height:8px;
+  background:var(--accent);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid var(--accent);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.12s ease;
+  opacity:0.5;
+}
+a:hover ~ .cursor, button:hover ~ .cursor{transform:translate(-50%,-50%) scale(2.5);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4rem;
+  height:68px;
+  background:rgba(245,242,237,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.1rem;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-0.01em;
+}
+.nav-logo span{color:var(--accent);}
+.nav-links{
+  display:flex;gap:2.5rem;
+  list-style:none;
+}
+.nav-links a{
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--muted);
+  text-decoration:none;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;left:0;right:0;
+  height:1.5px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.25s ease;
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:var(--ink);
+  color:var(--white)!important;
+  padding:10px 22px;
+  border-radius:2px;
+  font-size:0.8rem!important;
+  font-weight:500!important;
+  text-decoration:none;
+  letter-spacing:0.06em!important;
+  text-transform:uppercase!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--accent)!important;}
+.nav-cta::after{display:none!important;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:0 4rem 6rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-bg-text{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Syne',sans-serif;
+  font-size:clamp(8rem,18vw,22rem);
+  font-weight:800;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(13,13,13,0.06);
+  letter-spacing:-0.04em;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:0.75rem;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:2rem;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-tag::before{
+  content:'';
+  width:32px;height:1.5px;
+  background:var(--accent);
+}
+
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);
+  font-weight:800;
+  line-height:0.92;
+  letter-spacing:-0.03em;
+  color:var(--ink);
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--accent);
+  font-family:'DM Sans',sans-serif;
+}
+
+.hero-bottom{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:2rem;
+  flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-desc{
+  max-width:420px;
+  font-size:1rem;
+  color:var(--muted);
+  line-height:1.8;
+  font-weight:300;
+}
+
+.hero-stats{
+  display:flex;
+  gap:3rem;
+}
+.hero-stat .num{
+  font-family:'Syne',sans-serif;
+  font-size:2.8rem;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1;
+  display:block;
+}
+.hero-stat .lbl{
+  font-size:0.75rem;
+  color:var(--muted);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.hero-scroll{
+  position:absolute;
+  right:4rem;bottom:6rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  animation:fadeUp 0.8s 0.5s ease both;
+}
+.hero-scroll span{
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  writing-mode:vertical-rl;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(to bottom, var(--accent), transparent);
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%{transform:scaleY(0);transform-origin:top;}
+  50%{transform:scaleY(1);transform-origin:top;}
+  51%{transform:scaleY(1);transform-origin:bottom;}
+  100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* DIVIDER */
+.section-divider{
+  width:100%;height:1px;
+  background:var(--border);
+}
+
+/* ===== APPROACH STRIP ===== */
+.approach-strip{
+  background:var(--ink);
+  color:var(--white);
+  padding:1.5rem 4rem;
+  display:flex;
+  align-items:center;
+  gap:0;
+  overflow:hidden;
+}
+.strip-track{
+  display:flex;
+  gap:3rem;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.strip-track span{
+  font-family:'Syne',sans-serif;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  opacity:0.7;
+}
+.strip-track .dot{
+  color:var(--accent);
+  font-size:1.2rem;
+  line-height:1;
+  opacity:1;
+}
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  padding:7rem 4rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+.section.full{max-width:100%;padding-left:4rem;padding-right:4rem;}
+
+.section-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:0.7rem;
+  font-weight:600;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:3rem;
+}
+.section-label::before{
+  content:'';
+  width:24px;height:1.5px;
+  background:var(--accent);
+}
+
+/* ===== SERVICIOS ===== */
+.services-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  border:1px solid var(--border);
+}
+.service-card{
+  padding:3rem;
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.3s;
+  cursor:pointer;
+}
+.service-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--ink);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  z-index:0;
+}
+.service-card:hover::before{transform:scaleY(1);}
+.service-card:hover .sc-num,
+.service-card:hover .sc-title,
+.service-card:hover .sc-desc,
+.service-card:hover .sc-tags span{color:var(--white)!important;border-color:rgba(255,255,255,0.2)!important;}
+.service-card:hover .sc-arrow{color:var(--accent);}
+
+.sc-inner{position:relative;z-index:1;}
+
+.sc-num{
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:0.1em;
+  margin-bottom:2rem;
+  display:block;
+  transition:color 0.3s;
+}
+.service-card:hover .sc-num{color:var(--accent)!important;}
+
+.sc-icon{
+  font-size:2.2rem;
+  margin-bottom:1.5rem;
+  display:block;
+  line-height:1;
+}
+
+.sc-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.2;
+  margin-bottom:1rem;
+  transition:color 0.3s;
+  letter-spacing:-0.02em;
+}
+
+.sc-desc{
+  font-size:0.9rem;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:1.5rem;
+  font-weight:300;
+  transition:color 0.3s;
+}
+
+.sc-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:2rem;
+}
+.sc-tags span{
+  font-size:0.7rem;
+  font-weight:500;
+  letter-spacing:0.05em;
+  padding:4px 10px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  color:var(--muted);
+  transition:all 0.3s;
+}
+
+.sc-arrow{
+  font-size:1.2rem;
+  color:var(--muted);
+  transition:color 0.3s;
+}
+
+/* ===== METODOLOGIA ===== */
+.metodo-bg{
+  background:var(--paper2);
+  padding:7rem 4rem;
+}
+.metodo-inner{
+  max-width:1200px;
+  margin:0 auto;
+}
+.metodo-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  margin-top:4rem;
+  border-top:1px solid var(--border);
+}
+.metodo-step{
+  padding:2.5rem 2rem 2.5rem 0;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.metodo-step:last-child{border-right:none;}
+
+.ms-num{
+  font-family:'Syne',sans-serif;
+  font-size:3rem;
+  font-weight:800;
+  color:var(--border);
+  line-height:1;
+  margin-bottom:1.5rem;
+  display:block;
+}
+.ms-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:0.75rem;
+  letter-spacing:-0.01em;
+}
+.ms-desc{
+  font-size:0.85rem;
+  color:var(--muted);
+  line-height:1.7;
+  font-weight:300;
+}
+
+/* ===== ZOHO APPS ===== */
+.apps-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:3rem;
+}
+.app-chip{
+  background:var(--white);
+  padding:1.5rem 1rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  transition:background 0.2s;
+  cursor:default;
+}
+.app-chip:hover{background:var(--paper);}
+.app-chip .app-icon{font-size:1.4rem;line-height:1;}
+.app-chip .app-name{
+  font-size:0.7rem;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  text-align:center;
+  text-transform:uppercase;
+}
+
+/* ===== ABOUT / QUIEN SOY ===== */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+  height:520px;
+}
+.about-card{
+  position:absolute;
+  background:var(--ink);
+  color:var(--white);
+  padding:2.5rem;
+  border-radius:4px;
+}
+.about-card.main{
+  left:0;top:0;
+  width:75%;height:85%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.about-card.main .big-name{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1.1;
+  margin-bottom:1rem;
+}
+.about-card.main p{
+  font-size:0.85rem;
+  color:rgba(255,255,255,0.6);
+  line-height:1.7;
+  font-weight:300;
+}
+.about-card.accent-card{
+  right:0;bottom:0;
+  width:50%;height:40%;
+  background:var(--accent);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.about-card.accent-card .big-stat{
+  font-family:'Syne',sans-serif;
+  font-size:3.5rem;
+  font-weight:800;
+  line-height:1;
+  color:var(--white);
+}
+.about-card.accent-card small{
+  font-size:0.75rem;
+  color:rgba(255,255,255,0.7);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-top:6px;
+  display:block;
+}
+
+.about-text h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-0.03em;
+  margin-bottom:1.5rem;
+  color:var(--ink);
+}
+.about-text h2 em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--accent);
+  font-family:'DM Sans',sans-serif;
+}
+.about-text p{
+  font-size:0.95rem;
+  color:var(--muted);
+  line-height:1.9;
+  font-weight:300;
+  margin-bottom:1rem;
+}
+.about-badges{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:2rem;
+}
+.about-badge{
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:6px 14px;
+  background:var(--paper2);
+  border:1px solid var(--border);
+  border-radius:2px;
+  color:var(--ink2);
+}
+
+/* ===== RESULTADOS ===== */
+.results-bg{
+  background:var(--ink);
+  padding:7rem 4rem;
+}
+.results-inner{max-width:1200px;margin:0 auto;}
+.results-inner .section-label{color:rgba(255,255,255,0.4);}
+.results-inner .section-label::before{background:var(--accent);}
+
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border-top:1px solid rgba(255,255,255,0.1);
+  margin-top:3rem;
+}
+.result-item{
+  padding:3rem 0;
+  border-right:1px solid rgba(255,255,255,0.1);
+  padding-right:3rem;
+}
+.result-item:last-child{border-right:none;}
+.result-item + .result-item{padding-left:3rem;}
+
+.ri-num{
+  font-family:'Syne',sans-serif;
+  font-size:4rem;
+  font-weight:800;
+  color:var(--white);
+  line-height:1;
+  display:block;
+  margin-bottom:0.75rem;
+}
+.ri-num span{color:var(--accent);}
+.ri-title{
+  font-size:0.95rem;
+  color:rgba(255,255,255,0.9);
+  font-weight:500;
+  margin-bottom:0.5rem;
+}
+.ri-desc{
+  font-size:0.82rem;
+  color:rgba(255,255,255,0.4);
+  line-height:1.7;
+  font-weight:300;
+}
+
+/* ===== CONTACT ===== */
+.contact-section{
+  padding:7rem 4rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+.contact-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:start;
+}
+.contact-left h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,4vw,4rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  margin-bottom:2rem;
+  color:var(--ink);
+}
+.contact-left h2 em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--accent);
+  font-family:'DM Sans',sans-serif;
+}
+.contact-left p{
+  font-size:0.95rem;
+  color:var(--muted);
+  line-height:1.9;
+  font-weight:300;
+  margin-bottom:2.5rem;
+}
+.contact-links{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.contact-link{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:1.25rem 1.5rem;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:500;
+  font-size:0.9rem;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.contact-link::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--ink);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s ease;
+  z-index:0;
+}
+.contact-link:hover::before{transform:scaleX(1);}
+.contact-link:hover{color:var(--white);border-color:var(--ink);}
+.contact-link span,.contact-link .cl-label{position:relative;z-index:1;}
+.contact-link .cl-icon{font-size:1.1rem;position:relative;z-index:1;}
+.contact-link .cl-arrow{
+  margin-left:auto;
+  position:relative;z-index:1;
+  font-size:1rem;
+  color:var(--accent);
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{
+  font-size:0.72rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  padding:14px 16px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  background:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.2s;
+  resize:none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+  border-color:var(--ink);
+}
+.form-group textarea{height:110px;}
+.btn-submit{
+  background:var(--ink);
+  color:var(--white);
+  border:none;
+  padding:16px 32px;
+  font-family:'Syne',sans-serif;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background 0.2s;
+  align-self:flex-start;
+}
+.btn-submit:hover{background:var(--accent);}
+
+/* FOOTER */
+footer{
+  background:var(--ink2);
+  padding:3rem 4rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1rem;
+  color:var(--white);
+  letter-spacing:-0.01em;
+}
+.footer-logo span{color:var(--accent);}
+footer p{
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.3);
+  letter-spacing:0.04em;
+}
+.footer-links{
+  display:flex;gap:1.5rem;
+  list-style:none;
+}
+.footer-links a{
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.4);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--white);}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:0 1.5rem 4rem;}
+  .hero-bg-text{font-size:4rem;}
+  .section{padding:4rem 1.5rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .metodo-grid{grid-template-columns:1fr 1fr;}
+  .apps-grid{grid-template-columns:repeat(3,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:3rem;}
+  .about-visual{height:300px;}
+  .results-grid{grid-template-columns:1fr;}
+  .contact-split{grid-template-columns:1fr;gap:3rem;}
+  .metodo-bg,.results-bg{padding:4rem 1.5rem;}
+  .contact-section{padding:4rem 1.5rem;}
+  footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;}
+  .hero-stats{gap:2rem;}
+  .hero h1{font-size:3rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mario<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#metodologia">Método</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="mailto:herrerodelgadomario@gmail.com" class="nav-cta">Hablemos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-text">ZOHO</div>
+
+  <div class="hero-tag">Consultor · CTO · Zoho Expert</div>
+
+  <h1>
+    Transformo<br>
+    tu empresa<br>
+    <em>con Zoho One</em>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      CRM, automatización de procesos y transformación digital.<br>
+      Más de 8 años convirtiendo objetivos de negocio en soluciones que funcionan.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">8+</span>
+        <span class="lbl">Años exp.</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">30%</span>
+        <span class="lbl">Ahorro tiempos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">15+</span>
+        <span class="lbl">Apps Zoho</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="approach-strip">
+  <div class="strip-track" id="strip">
+    <span>Zoho One</span><span class="dot">·</span>
+    <span>CRM / ERP</span><span class="dot">·</span>
+    <span>Automatización</span><span class="dot">·</span>
+    <span>Transformación Digital</span><span class="dot">·</span>
+    <span>Deluge & APIs</span><span class="dot">·</span>
+    <span>Formación</span><span class="dot">·</span>
+    <span>Customer Journey</span><span class="dot">·</span>
+    <span>Chatbots</span><span class="dot">·</span>
+    <span>Business Intelligence</span><span class="dot">·</span>
+    <!-- duplicate for seamless loop -->
+    <span>Zoho One</span><span class="dot">·</span>
+    <span>CRM / ERP</span><span class="dot">·</span>
+    <span>Automatización</span><span class="dot">·</span>
+    <span>Transformación Digital</span><span class="dot">·</span>
+    <span>Deluge & APIs</span><span class="dot">·</span>
+    <span>Formación</span><span class="dot">·</span>
+    <span>Customer Journey</span><span class="dot">·</span>
+    <span>Chatbots</span><span class="dot">·</span>
+    <span>Business Intelligence</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section">
+    <div class="section-label reveal">Servicios</div>
+
+    <div class="services-grid reveal">
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">01</span>
+          <span class="sc-icon">⚙️</span>
+          <h3 class="sc-title">Implementación<br>Zoho One</h3>
+          <p class="sc-desc">Análisis de tu empresa, diseño de procesos y configuración completa del ecosistema Zoho One adaptado a tus departamentos y flujos de trabajo reales.</p>
+          <div class="sc-tags">
+            <span>Zoho CRM</span><span>Zoho Books</span><span>Zoho Creator</span>
+            <span>Zoho Analytics</span><span>Zoho Desk</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">02</span>
+          <span class="sc-icon">🔗</span>
+          <h3 class="sc-title">Automatización<br>& Integraciones</h3>
+          <p class="sc-desc">Creación de automatismos con Zoho Flow y Deluge. Integración con APIs externas, reduciendo tiempos de gestión y eliminando tareas manuales repetitivas.</p>
+          <div class="sc-tags">
+            <span>Zoho Flow</span><span>Deluge</span><span>APIs REST</span>
+            <span>Woztell</span><span>Ringover</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">03</span>
+          <span class="sc-icon">🤖</span>
+          <h3 class="sc-title">Chatbots &<br>Atención Digital</h3>
+          <p class="sc-desc">Desarrollo de chatbots para web y WhatsApp integrados con tu CRM. Automatiza la captación de leads y la atención al cliente 24/7 sin esfuerzo.</p>
+          <div class="sc-tags">
+            <span>Zoho SalesIQ</span><span>WhatsApp API</span>
+            <span>Chatbot Builder</span><span>Woztell</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">04</span>
+          <span class="sc-icon">📊</span>
+          <h3 class="sc-title">Analytics &<br>Business Intelligence</h3>
+          <p class="sc-desc">Diseño de dashboards, informes personalizados y cuadros de mando para que tomes decisiones basadas en datos reales de tu negocio.</p>
+          <div class="sc-tags">
+            <span>Zoho Analytics</span><span>KPIs</span>
+            <span>Dashboards</span><span>Reporting</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">05</span>
+          <span class="sc-icon">🗺️</span>
+          <h3 class="sc-title">Consultoría<br>de Procesos</h3>
+          <p class="sc-desc">Análisis y rediseño de tus procesos internos. Mapeo de customer journeys, diagramas de flujo y optimización operativa con metodología Agile.</p>
+          <div class="sc-tags">
+            <span>Process Mapping</span><span>Customer Journey</span>
+            <span>Agile / Scrum</span><span>Optimización</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-inner">
+          <span class="sc-num">06</span>
+          <span class="sc-icon">🎓</span>
+          <h3 class="sc-title">Formación<br>& Capacitación</h3>
+          <p class="sc-desc">Formaciones a medida en Zoho Suite, CRM, Marketing Digital, Diseño Gráfico y Branding. Tanto para equipos técnicos como para usuarios finales.</p>
+          <div class="sc-tags">
+            <span>Formación Zoho</span><span>FUNDAE</span>
+            <span>In-Company</span><span>E-learning</span>
+          </div>
+          <span class="sc-arrow">→</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ZOHO APPS -->
+<div style="background:var(--paper2);padding:4rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label reveal">Ecosistema Zoho</div>
+    <div class="apps-grid reveal">
+      <div class="app-chip"><span class="app-icon">🔶</span><span class="app-name">Zoho CRM</span></div>
+      <div class="app-chip"><span class="app-icon">📚</span><span class="app-name">Zoho Books</span></div>
+      <div class="app-chip"><span class="app-icon">🤖</span><span class="app-name">Zoho Creator</span></div>
+      <div class="app-chip"><span class="app-icon">📊</span><span class="app-name">Analytics</span></div>
+      <div class="app-chip"><span class="app-icon">🌊</span><span class="app-name">Zoho Flow</span></div>
+      <div class="app-chip"><span class="app-icon">💬</span><span class="app-name">SalesIQ</span></div>
+      <div class="app-chip"><span class="app-icon">📝</span><span class="app-name">Zoho Forms</span></div>
+      <div class="app-chip"><span class="app-icon">📅</span><span class="app-name">Bookings</span></div>
+      <div class="app-chip"><span class="app-icon">✍️</span><span class="app-name">Zoho Sign</span></div>
+      <div class="app-chip"><span class="app-icon">📧</span><span class="app-name">Campaigns</span></div>
+      <div class="app-chip"><span class="app-icon">🎫</span><span class="app-name">Zoho Desk</span></div>
+      <div class="app-chip"><span class="app-icon">⚙️</span><span class="app-name">Zoho One</span></div>
+      <div class="app-chip"><span class="app-icon">🔮</span><span class="app-name">Deluge</span></div>
+      <div class="app-chip"><span class="app-icon">🔗</span><span class="app-name">APIs REST</span></div>
+      <div class="app-chip"><span class="app-icon">🌐</span><span class="app-name">WordPress</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- METODOLOGIA -->
+<div class="metodo-bg" id="metodologia">
+  <div class="metodo-inner">
+    <div class="section-label reveal">Metodología de trabajo</div>
+    <h2 class="reveal" style="font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);">
+      Así es como<br><em style="font-style:italic;font-weight:300;color:var(--accent);font-family:'DM Sans',sans-serif;">trabajamos juntos</em>
+    </h2>
+    <div class="metodo-grid reveal">
+      <div class="metodo-step">
+        <span class="ms-num">01</span>
+        <div class="ms-title">Análisis inicial</div>
+        <p class="ms-desc">Entiendo tu negocio, tus procesos actuales, tus objetivos y los sistemas que ya usas. Sin suposiciones.</p>
+      </div>
+      <div class="metodo-step">
+        <span class="ms-num">02</span>
+        <div class="ms-title">Diseño de solución</div>
+        <p class="ms-desc">Mapeo de procesos, propuesta de arquitectura y selección de las herramientas del ecosistema Zoho que más te convienen.</p>
+      </div>
+      <div class="metodo-step">
+        <span class="ms-num">03</span>
+        <div class="ms-title">Implementación</div>
+        <p class="ms-desc">Configuración, personalización, automatizaciones e integraciones. Todo documentado y con revisiones contigo.</p>
+      </div>
+      <div class="metodo-step">
+        <span class="ms-num">04</span>
+        <div class="ms-title">Formación & seguimiento</div>
+        <p class="ms-desc">Formo a tu equipo y hago seguimiento post-lanzamiento. La solución tiene que funcionar de forma autónoma.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE MI -->
+<section id="sobre-mi">
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card main">
+          <div class="big-name">Mario<br>Herrero<br>Delgado</div>
+          <p>CTO en Sinergia FP · Consultor Senior en Agencia Reinicia · Especialista Zoho One · Madrid</p>
+        </div>
+        <div class="about-card accent-card">
+          <span class="big-stat">8+</span>
+          <small>años implementando<br>Zoho y CRM/ERP</small>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Sobre mí</div>
+        <h2>No me conformo con<br><em>lo que ya funciona</em></h2>
+        <p>Soy CTO y consultor de transformación digital especializado en ecosistemas Zoho One. Con más de 8 años de experiencia liderando proyectos de implementación CRM/ERP, automatización y optimización en entornos educativos y empresariales.</p>
+        <p>Mi enfoque es claro: entender los objetivos de negocio reales y traducirlos en soluciones prácticas y eficientes. No vendo software, acompaño procesos de cambio.</p>
+        <div class="about-badges">
+          <span class="about-badge">Zoho Specialist</span>
+          <span class="about-badge">CRM / ERP</span>
+          <span class="about-badge">Deluge & APIs</span>
+          <span class="about-badge">Agile / Scrum</span>
+          <span class="about-badge">Formador</span>
+          <span class="about-badge">Business Analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<div class="results-bg">
+  <div class="results-inner">
+    <div class="section-label reveal">Resultados reales</div>
+    <div class="results-grid reveal">
+      <div class="result-item">
+        <span class="ri-num">30<span>%</span></span>
+        <div class="ri-title">Reducción en tiempos de gestión</div>
+        <p class="ri-desc">Gracias a automatizaciones Zoho en Grupo Colón IECM, reduciendo procesos manuales críticos.</p>
+      </div>
+      <div class="result-item">
+        <span class="ri-num">15<span>+</span></span>
+        <div class="ri-title">Apps Zoho implementadas</div>
+        <p class="ri-desc">CRM, Books, Creator, Forms, Analytics, Desk, Bookings, Campaigns, SalesIQ, Sign y más.</p>
+      </div>
+      <div class="result-item">
+        <span class="ri-num">3<span>+</span></span>
+        <div class="ri-title">Empresas transformadas actualmente</div>
+        <p class="ri-desc">Sinergia FP, Agencia Reinicia y clientes directos. Proyectos activos en paralelo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto">
+  <div class="contact-section">
+    <div class="contact-split">
+      <div class="contact-left reveal">
+        <div class="section-label">Contacto</div>
+        <h2>¿Listo para<br><em>dar el paso?</em></h2>
+        <p>Cuéntame en qué está tu empresa y qué quieres mejorar. Sin compromiso, sin presión. Si puedo ayudarte, te lo digo; si no, también.</p>
+        <div class="contact-links">
+          <a href="mailto:herrerodelgadomario@gmail.com" class="contact-link">
+            <span class="cl-icon">✉️</span>
+            <span class="cl-label">herrerodelgadomario@gmail.com</span>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="tel:+34677806921" class="contact-link">
+            <span class="cl-icon">📱</span>
+            <span class="cl-label">677 80 69 21</span>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="https://linkedin.com/in/marioherrerod" target="_blank" class="contact-link">
+            <span class="cl-icon">💼</span>
+            <span class="cl-label">linkedin.com/in/marioherrerod</span>
+            <span class="cl-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Empresa</label>
+              <input type="text" placeholder="Tu empresa">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>¿En qué te puedo ayudar?</label>
+            <select>
+              <option value="">Selecciona un servicio…</option>
+              <option>Implementación Zoho One</option>
+              <option>Automatización & Integraciones</option>
+              <option>Chatbots & Atención Digital</option>
+              <option>Analytics & Business Intelligence</option>
+              <option>Consultoría de Procesos</option>
+              <option>Formación & Capacitación</option>
+              <option>Otro / No lo sé aún</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cuéntame más</label>
+            <textarea placeholder="Describe brevemente tu situación y lo que buscas…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Enviar mensaje →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mario<span>.</span> Herrero Delgado</div>
+  <p>© 2025 · CTO & Consultor Zoho One · Madrid, España</p>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="mailto:herrerodelgadomario@gmail.com">Contacto</a></li>
+    <li><a href="https://linkedin.com/in/marioherrerod" target="_blank">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.service-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
+    ring.style.transform='translate(-50%,-50%) scale(1.5)';
+    ring.style.opacity='0.2';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.opacity='0.5';
+  });
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'), i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+// FORM
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '✓ Mensaje enviado';
+  btn.style.background = '#1a5c3a';
+  setTimeout(()=>{
+    btn.textContent = 'Enviar mensaje →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// NAV active
+window.addEventListener('scroll',()=>{
+  const nav = document.querySelector('nav');
+  nav.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>
